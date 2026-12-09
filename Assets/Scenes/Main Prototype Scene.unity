@@ -172,6 +172,16 @@ MonoBehaviour:
   gravity: 20
   lookSens: 0.2
   lookAngleLimit: 90
+  moveInput:
+    m_Name: Move Input
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: de9eca07-b80b-474f-b8da-1ba909950d38
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
 --- !u!136 &188160573
 CapsuleCollider:
   m_ObjectHideFlags: 0

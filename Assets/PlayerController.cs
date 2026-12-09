@@ -16,7 +16,7 @@ public class PlayerController : MonoBehaviour
     private Camera mainCamera;
     private CharacterController characterController;
 
-    private InputAction moveInput;
+    [SerializeField] private InputAction moveInput;
     
     private float currentMoveSpeed = 0f;
     private Vector3 moveDirection = Vector3.zero;
@@ -38,8 +38,10 @@ public class PlayerController : MonoBehaviour
     private void Update()
     {
         Vector2 moveVector = moveInput.ReadValue<Vector2>();
+        Vector2 mouseDelta = new Vector2(Mouse.current.delta.x.ReadValue(), Mouse.current.delta.y.ReadValue());
 
         HandleMovement(moveVector);
+        HandleLook(mouseDelta);
     }
 
     private void HandleMovement(Vector2 moveVector)
@@ -55,6 +57,15 @@ public class PlayerController : MonoBehaviour
         moveDirection.y = oldY;
 
         characterController.Move(moveDirection * Time.deltaTime);
+    }
+
+    private void HandleLook(Vector2 mouseDelta)
+    {
+        lookAngle += -mouseDelta.y * lookSens;
+        lookAngle = Mathf.Clamp(lookAngle, -lookAngleLimit, lookAngleLimit);
+
+        mainCamera.transform.localRotation = Quaternion.Euler(lookAngle, 0f, 0f);
+        transform.rotation *= Quaternion.Euler(0f, mouseDelta.x * lookSens, 0f);
     }
 
 }
