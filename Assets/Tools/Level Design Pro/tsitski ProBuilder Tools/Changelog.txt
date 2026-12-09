@@ -1,0 +1,211 @@
+VERSION 1.7
+New features
+Floor Plan interior walls
+Floor plans have Interior Walls: extra open or closed wall paths inside the plan, added with Add Interior Wall (a 2m wall in the middle of the plan) and edited in the Scene view like the outline (insert, delete, rounding, copy and paste a whole wall). They use the floor plan's height and thickness. A wall that runs along another wall's path (outer or interior), or carries on from one of its points at an angle, sits on the same side of it as that wall, so their faces line up; other walls are centred on their path. Walls whose ends meet are joined into one wall with a proper corner. They get the inside material on both faces. An open end that stops at another wall, or runs just into it, is trimmed flush against that wall's face. Inside layers (trims, arrays) follow both sides.
+Fixes
+The demo scene's labels no longer throw a NullReferenceException in MaterialReference on Unity 2022 (TextMeshPro 3.0). The demo font is repaired automatically when TextMeshPro 3.0 or 3.1 is installed, so the fix no longer depends on how the font asset was last saved.
+Arrays accept regular prefabs and models as their piece without tsitski Mesh Tools installed. Their meshes are merged into the array's mesh. Before, the array stayed empty. A piece no installed package can use now shows a warning in the inspector.
+
+VERSION 1.6
+New features
+Outline Trim on several objects
+With several meshes or floor plans selected, Outline Trim treats them as one building. Inside makes a trim for every room the walls divide the space into (and around anything standing free inside a room), and Outside makes one trim around them all. Center still follows each wall on its own.
+Explosion cutter rotation and bottom flatness
+Explosion cutters have Explosion Rotation, which turns the outline around its center, and Explosion Bottom Flatness, which cuts the bottom of the outline flat (0 keeps the spikes, 1 cuts through the center), for blast holes that sit on a floor.
+Settings headers
+The tsitski Settings window groups its settings under a header for each installed tsitski package.
+Manage ProBuilder Lightmap UVs
+On first import, tsitski asks whether it should handle ProBuilder lightmap UVs. With Manage ProBuilder Lightmap UVs on (ProBuilder section of tsitski Settings), ProBuilder's Auto Lightmap UVs is turned off, so edits no longer re-unwrap the mesh on every change. Edited ProBuilder meshes marked Contribute GI get new lightmap UVs a moment after editing stops, when the scene is saved and before play mode, so Generate Lightmap UVs no longer needs to be run by hand. Generators keep making their own lightmap UVs. Turning the setting off turns ProBuilder's Auto Lightmap UVs back on.
+Bake
+Every generator has a Bake button next to Rebuild, also when several are selected. It removes the generator and keeps its mesh as a plain ProBuilder mesh, with any cuts baked in. A cutter's Bake bakes its holes into every mesh it cuts and then deletes the cutter. Generators it cuts would rebuild without the hole, so they are listed in a confirmation and baked in the same undo step.
+Cutter ignore settings
+Ignore Parent, Ignore Children, Ignore Layers, Ignore Tags and Ignore Objects choose which meshes a cutter leaves alone, replacing Cut Through Parent. Ignore Prefab Meshes also skips the prefab being edited in prefab mode. Cutter Ignore Stats (Create > tsitski ProBuilder Tools > Cutter Ignore Stats) share these settings between cutters; while one is assigned, the cutter's own ignore settings (all but Ignore Objects) come from it and are hidden.
+Bevel Cuts
+Rounding Segments and Corner Segments are now called Bevel Cuts, on every generator with rounded corners. 0 cuts each corner straight. Polygons have Bevel Cuts too, where the rounding was fixed at 8 before.
+Floor Plan polygon roofs and wall heights
+Polygon Roof Stats puts a flat polygon on top of every closed wall loop, with inner loops as holes, using the Polygon Stats for thickness, materials and subdivision. Like the other generated pieces it can be deleted and restored from Removed Layers. With Store Height off, every wall point has its own height, adjusted with the handles on the points.
+Array randomness
+Arrays have Seed, Random Position, Random Rotation, Random Scale and Skip Chance for scattered, uneven copies. Changing one setting keeps the pattern of the others, and the same seed always gives the same result. Array Stats store everything but the seed.
+Center Transform To Path (Tools > tsitski > Core > Center Transform To Path)
+Moves the pivot of a path generator to the middle of its path (halfway along an open path, or the point nearest the centre of a closed one), keeping every point in place.
+Reset World Rotation (Tools > tsitski > Core > Reset World Rotation)
+Removes an object's rotation while its shape and children stay where they are. Generators rotate their points to match, and plain ProBuilder meshes rotate their vertices. Generators that build up along their own Y axis only reset a rotation around Y. Objects that can't keep their shape (generated pieces, non-uniform scale, imported mesh assets) are skipped with a message.
+Rectangle point selection
+Dragging a rectangle in the Scene view selects path points without holding Shift; Shift or Ctrl adds to the selection. A click without dragging selects the object under the mouse. Selecting points on several selected objects at once replaces the selection on all of them.
+Static flags
+Contribute GI By Default is now Mark Contribute GI and also turns on Reflection Probe Static. Mark Occlusion Static (on by default) turns on Occluder Static and Occludee Static on the same objects, so baked occlusion culling hides what is behind walls, floors and roofs.
+Prebake Collision Meshes (Project Setup section of tsitski Settings)
+On first import, tsitski asks whether to turn on Player Settings > Prebake Collision Meshes, since generator meshes are built in code and their mesh colliders would otherwise be cooked when a scene loads. The setting then changes the project setting. With it off, builds give the mesh colliders of Batching Static objects their own collision mesh copy so they keep working. On Unity 6000.6 and newer, where each mesh is flagged instead, generated meshes are flagged when the scene is saved and before play mode.
+Step Physics
+Step Physics Steps (Core section of tsitski Settings, 100 by default) sets how long Step Physics simulates. Objects without colliders can be stepped too: they get temporary mesh colliders from their renderers, skinned meshes included.
+Stats folders
+Creating a stats asset from a stats field starts the save dialog in the folder of the newest stats asset of that type.
+Fixes
+Player builds no longer log "Can't remove ProBuilderMesh because ... depends on it". When ProBuilder's Script Stripping is on, generator components are stripped with the ProBuilder Mesh, and Stairs keep their Smooth Collider in builds.
+The tools popup runs the picked tool when its number key or Enter is released, so the key no longer reaches the Scene view afterwards.
+Cut results and cutter faces of a prefab instance are hidden while that prefab is open in context, so the cut doesn't show twice.
+Cut generators keep their smoothing. A cut array, pillar or other generator whose ProBuilder mesh had merged vertices was shaded smooth all over a moment after rebuilding, ignoring its Smoothing Angle.
+Fixed compile errors on Unity versions before 6000.4 ('Mesh' does not contain a definition for 'lodCount', and FindObjectsByType overloads that only exist in newer versions).
+Opening the demo scene in a project without TextMeshPro (Unity 2022 projects that don't have the TextMeshPro package) offers to install it, instead of the labels showing as missing scripts. Also under Tools > tsitski > ProBuilder > Install TextMeshPro.
+The demo scene's labels show on Unity 2022 (TextMeshPro 3.0) instead of throwing a NullReferenceException in MaterialReference.
+Upgrade notes
+Cut Through Parent is replaced by Ignore Parent. Existing cutters are converted when they load: a cutter that didn't cut through its parent gets Ignore Parent on. Save scenes and stats assets to keep the new format.
+Rounding Segments and Corner Segments keep their values as Bevel Cuts. Scripts using roundingSegments or cornerSegments should use bevelCuts.
+Contribute GI By Default keeps its value as Mark Contribute GI. Mark Occlusion Static is on by default, so newly created generators are marked Occluder and Occludee Static.
+
+VERSION 1.5
+New features
+ProBuilder Path (Tools > tsitski > ProBuilder > Create > Path)
+Builds a raised strip along curved branches for sidewalks, kerbs and paths. Every point has its own width (side handles) and can sit at its own height, and Height (the arrow) can be negative to extrude downwards. Points of different branches placed on top of each other join into a junction, so branches can meet as a T, a crossing or any number of ways; dragged points snap onto nearby points of other branches. Branch From Selected Point starts a new branch from a selected point. Store Width gives every point the same width. A branch end placed on another branch's curve joins it there too, and dragged ends snap onto other branches. Where a branch passes through a junction it stays unbroken, and the other branches stop at its edge. Height only curves between points at different heights, so flat stretches stay flat. Wide paths around tight corners pinch on the inside of the turn instead of folding over themselves. UVs run along the path (across the width and along its length) instead of being projected per face. The inspector has a top-down preview where points can be moved, added and deleted. Has top, side and bottom material slots and a Smoothing Angle.
+ProBuilder Polygon
+A polygon can have several outline paths, which are merged into one shape; touching or overlapping outlines join and separate ones stay separate pieces. Thickness can be negative to extrude downwards and has a height arrow in the Scene view. Copying a whole outline and pasting it adds a new outline, and Add Path adds one next to the shape.
+Deleting paths
+On Polygon (outlines and holes), Roof and Path, deleting every point of a path, or leaving it with too few points, removes the whole path. Also works from the polygon preview in the inspector.
+Split Path (Tools > tsitski > Core > Split Path)
+Also works on Polygon, Roof, Floor Plan, Path and Cutter. Per-point settings like widths, rotations and corner radii carry over to each piece. Selecting a whole path on an object with several paths moves it into a new object.
+Center Transform To Mesh (Tools > tsitski > Core > Center Transform To Mesh)
+Moved next to Split Path, and works on every generator: Polygon, Roof, Path, Stairs, Trim, Floor Plan and Array keep all of their points in place, as do plain ProBuilder and mesh objects. Objects that can't move their pivot (pillars, ropes, generated pieces, paths stored in stats) are skipped with a message.
+Spiral stairs
+Stairs have a Mode: Path (as before) or Spiral. Spiral stairs wind around the pivot, set by Spiral Height, Spiral Radius (to the middle of the steps), Width and Spiral Angle (90 for a quarter turn, 360 for a full turn, more for several turns), clockwise or not. Drag the arrows for height and radius, the side handles for width, and the handle on the top step to change the angle. Trims follow the exact spiral along the inner and outer edges, and the cutter opens the floor above to match the top step.
+Cutter Mesh shape
+Cutters have a Mesh shape that cuts away an exact mesh, where each submesh is a convex part. Scripts can set it with TsitskiProBuilderCutter.SetMesh(mesh). Spiral stairs generate their cutter this way, so the opening matches the top step exactly. The default Smoothing Angle for new cutters is 30.
+Stairs UVs
+The treads and underside of winding and spiral stairs are mapped along the stairs instead of per face, so textures run smoothly around curves.
+Stairs materials
+Top Step, Forward Step and Side replace Top and Bottom. Top Step covers the treads and landing tops, Forward Step the risers, and Side the sides, underside, back and landing edges.
+Store toggles
+Floor Plan Stats have Store Height and Store Thickness, and Path Stats have Store Height and Store Width. Turning one off lets each object keep its own value.
+Smoothing angle
+Roofs and Roof Stats have a Smoothing Angle. Faces meeting at less than the angle are shaded smooth.
+Height gizmos
+Polygon thickness and Pillar height use the same dotted line and arrow as Floor Plan.
+Fixes
+Stairs with Smooth Collider no longer switch back to the render mesh collider when entering play mode.
+Splitting a path no longer leaves the pieces sharing one mesh, where rebuilding one piece changed the others.
+Fields that only show when a setting is on now hide correctly in every generator inspector.
+Upgrade notes
+Polygons and Polygon Stats are upgraded to the new outline list when they load; save scenes and stats assets to keep the new format. Scripts reading polygon.path or activePath should use paths or activePaths.
+Stairs Top Material becomes Top Step Material and Bottom Material becomes Side Material. Forward Step Material starts empty, so assign it to lock the risers again.
+Roofs pick up a Smoothing Angle of 30, so curved roofs shade smooth on their next rebuild. Set it to 0 to keep every edge hard.
+Existing Floor Plan Stats keep Store Height and Store Thickness on, so they behave as before.
+Center Transform To Mesh moved from Tools > tsitski > ProBuilder > Modelling to Tools > tsitski > Core. Shortcuts bound to the old path need to be set again.
+Custom generators can support Center Transform To Mesh by implementing IPivotShiftable, and can pass extra per-point values (heights, widths) through PathPointHandles.Do so they follow inserted and deleted points. GeneratorConventions.md lists the features every generator should share.
+
+VERSION 1.4
+New features
+Tools popup (Alt+X in the Scene view)
+Groups open as submenus to the right when you hover them. Number keys 1 to 0 press the matching button and Backspace goes back a level. Start typing to search every tool, then press Enter to run the top result or a number to pick one. Alt+X closes the popup again.
+Menu layout
+Tools > tsitski is split into Core and ProBuilder (plus a submenu for each other installed tsitski package), each with a Create submenu at the top. Polygon, Floor Plan, Roof, Trim, Stairs, Pillar, Cutter and Array can be created from there or from the GameObject menu.
+Placement (Tools > tsitski > Core > Placement)
+Snap To Grid, Snap To Oriented Grid, Snap To Oriented Grid And Angle, Snap To Wall and Step Physics. Snap To Wall snaps onto the layers set in the new Placement Layers setting.
+Split Path (Tools > tsitski > Core > Split Path)
+Moves the selected run of path points into a new object. Works on trims and arrays. Replaces Split Into New Trim.
+Generate Lightmap UVs (Tools > tsitski > Core > Generate Lightmap UVs)
+Regenerates lightmap UVs on every generated and ProBuilder mesh in the open scenes. Also on the Mesh Filter right-click menu. Replaces Regenerate Lightmap UVs.
+Custom popup entries
+Add [TsitskiMenu("Group/Name")] to a static method, or a MenuItem under Tools/tsitski/, and it shows up in the popup and its search.
+Fixes
+Fixed error CS0234 (Tsitski.Core does not exist) in projects without ProBuilder installed.
+Upgrade notes
+ProBuilder menu items moved from Tools > tsitski > ... to Tools > tsitski > ProBuilder > .... Shortcuts bound to the old paths need to be set again.
+
+VERSION 1.3
+New features
+Setup Materials (Tools > tsitski > Setup Materials)
+Puts materials on every selected ProBuilder mesh in one step, replacing Setup Real Blend. Simple puts one material on every face. Complex casts rays to sort faces into inside and outside walls, floors, roofs and trims. Materials can be saved as a Building Material Group asset, and with Real Blend installed each slot also picks the layer to paint.
+Generator materials
+Trims, Arrays, Pillars and Roofs have a Material field that is locked onto every face. Polygons, Stairs and Floor Plans have their own material slots. Empty slots leave faces free to paint, and face materials you paint by hand are now kept when a generated mesh rebuilds.
+ProBuilder Roof
+Fill Roof builds a solid roof with a flat underside. Generate Gable Walls fills the gap under each gable. The profile can be edited on any wing.
+ProBuilder Floor Plan
+A Roof Stats slot puts a roof over every closed wall loop. Generated pieces you delete stay deleted, and you can restore them from Removed Layers. Outline Settings is now called Layers.
+ProBuilder Polygon
+Subdivision Step cuts the top and bottom into an even grid. Tops and bottoms are now built from clean quads.
+ProBuilder Pillar
+Width scales the profile in or out from the center.
+Cutters
+Faces On picks which mesh gets a tunnel’s faces when a cutter passes through several meshes. Apply Cuts To ProBuilder Mesh makes each cut its own ProBuilder face. Smoothing Angle shades the faces a cutter generates smooth where they meet at less than that angle.
+Other
+Trim and pillar profile graphs can be edited directly in the inspector. The Array moved to tsitski Core and can place ProBuilder meshes or Pillar Stats.
+Fixes
+Generators only rebuild when their settings change, so lightmaps no longer flicker after play mode, script reloads, reopening a scene, material drags or unrelated undos. Manually edited UVs and lightmap UVs are kept on rebuild. Coplanar faces are merged on trims and floor plans.
+Upgrade notes
+All menus moved to Tools > tsitski, and Regenerate Cut Lightmap UVs is now Regenerate Lightmap UVs. Classes are renamed from ProBuilderX to TsitskiProBuilderX, and ProBuilderArray is now TsitskiArray. Existing scenes and stats load unchanged; only code that references these classes needs updating. The settings asset moved to tsitski Core/tsitski Settings.asset.
+
+VERSION 1.2
+New features
+ProBuilder Polygon (Add Component > tsitski ProBuilder Tools > ProBuilder Polygon)
+An outline drawn in the scene and extruded up into a slab, for floors, ceilings, platforms and flat roofs. Point handles, rounding and rectangle selection all work.
+Add Hole adds a 2 by 2 hole in the middle of the outline. Holes are edited with the same point handles.
+Holes can now go anywhere. Overlapping or touching holes merge into one opening, and a hole that crosses the outline cuts a notch. A hole that cuts all the way across splits the polygon into separate pieces in the same mesh. Holes entirely outside the outline are ignored.
+Points are kept flat on the polygon's height while you edit.
+New Polygon Stats asset. With Save Polygon on, the asset stores the outline and holes, so every polygon using it shares the same shape. The inspector has Save As Polygon Stats… and Copy Stats Into Polygon buttons.
+New menu item Generate > Convert To Polygon turns the top outline of selected ProBuilder meshes, holes included, into a polygon.
+ProBuilder Roof (Add Component > tsitski ProBuilder Tools > ProBuilder Roof)
+Hip, valley and gable roofs generated from the center lines of a building's wings.
+Each path is a wing with its own Width and Height. Wings that overlap or touch merge into one roof, with hips at the ends, valleys where they meet and ridges along the middle. Wings of different widths and heights meet in proper valleys.
+Closed paths make a ring roof around a courtyard. Paths that don't touch become separate roofs in the same mesh.
+One profile is shared by the whole roof. It runs from the eave at (0, 0) to the ridge at (1, 1) and is stretched to each wing's half width and height. Two points give a plain pitch; more points give mansard, gambrel, curved or flat-topped roofs. Profile points support rounding.
+Each open path end can be a hip or a vertical gable.
+Thickness builds the roof as a shell, like a trim. The top surface is copied down by the thickness, fascias run along the eaves, and a band follows the profile across each gable end. The underside is left open for attics.
+Scene view handles: the profile is drawn on every wing, with editable points. Drag the eave point, or the dot opposite it, to change that wing's width, and drag the ridge point to change its height. Click the end markers to switch between hip and gable.
+If a wing can't be joined to the rest cleanly, it's built as its own roof and the inspector names it, instead of the mesh breaking. Building also stops after a time limit, so a bad layout can't freeze the editor.
+New Roof Stats asset holds the profile, rounding and thickness, and the paths when Save Paths is on. The inspector has Save As Roof Stats… and Copy Stats Into Roof buttons.
+Roofs work with cutters.
+Compatibility
+Now supports Unity 2021.3 or newer and ProBuilder 5.0.3 or newer. Unity 6 with ProBuilder 6 still works.
+Newer Unity and ProBuilder APIs are used only where they're available, with fallbacks for older versions: FindObjectsByType, Gizmos.DrawLineList, EditorSnapSettings.gridSize and ProBuilderMesh.MakeUnique.
+If ProBuilder isn't installed, the tools no longer throw compile errors. A prompt offers to install it, and the same option is under Tools > tsitski ProBuilder Tools > Install ProBuilder. Package Manager picks the newest ProBuilder that works with your Unity version.
+Settings
+Contribute GI By Default (on by default) turns on the Contribute GI static flag when a generator is added to an object, and on the child objects generators create.
+Gizmos Only On Selected only draws cutter gizmos for selected cutters.
+Other
+Pasted points now start right after the copied ones. While you drag them, they swap to before the copied point if that keeps the path tidier.
+Auto Name Generators and the default material now also cover polygons and roofs.
+Package structure
+New in Core: SliderHandles, with reusable width, length and toggle handles; and UnityCompat, with cross-version helpers.
+VERSION 1.1
+New features
+Outline Trim (Generate > Outline Trim)
+Select a mesh, a floor plan, or a floor plan's floor to generate closed trims around its outline. The settings preview live in the scene and the result can be undone.
+Side can be Outside, Inside or Center. Inside on a mesh with no inner outline runs inward along the edge.
+Height can be Bottom or Top, and there's an Offset setting.
+Create can be Trim or Array. Trims use optional Trim Stats. Arrays use optional Array Stats, take their source mesh from the stats, and fall back to a default cube. Stats that store their own path are ignored.
+Floor Plan rework
+Floor plans now have their own path (path, pathRadii, closed), which you edit in the scene. Point handles, rounding, extend buttons and rectangle selection all work.
+floor is now optional. When it's set, the path is generated from the floor outline: the path fields are greyed out and the path is drawn read-only. Extra outlines (holes when Walls Around Holes is on) still get walls.
+Open (non-closed) paths work, with end caps on the walls.
+New settings: Loop Cut Step, Vertical Loop Cut Step and Rounding Segments.
+New Floor Plan Stats asset. The inspector has Save As Floor Plan Stats… and Copy Stats Into Floor Plan buttons, and every floor plan using an asset updates when you edit it.
+Lightmapping
+Added a custom lightmap UV unwrapper for cut results and stairs. It replaces Unwrapping.GenerateSecondaryUVSet. It splits the mesh into charts by angle (keeping ProBuilder faces together), orients each chart to its smallest bounding box, and packs them with padding based on texels.
+Trims now generate their own UVs. UV0 runs along the path length and around the profile, and the end caps are planar. UV2 (lightmap) charts are packed per section of the path.
+Cut results now copy Scale In Lightmap, Receive GI and Stitch Seams from the source renderer.
+New menu item Generate > Regenerate Cut Lightmap UVs.
+Settings
+Rebuild After Dragging (on by default) waits until you release a handle before recutting.
+Auto Name Generators names cutters, trims, arrays, stairs, pillars and floor plans after their stats asset, or after the component if they have no stats. Turning it on renames everything already in the scene.
+Other
+In the pillar editor, profile handles now follow the stretched or repeated pillar shape, and repeated middle sections are drawn faded.
+Center Transform To Mesh now keeps the path in place for Trim, Array, Floor Plan and Stairs through the new IPathOwner interface. Before, it only handled Trim. It also checks for a path shared through a stats asset before changing anything.
+Performance
+The cut system works out which meshes each cutter touches once per rebuild, with cached world bounds checked first. It used to re-test cutters against meshes several times per rebuild.
+Penetration tests skip triangles whose bounds don't overlap the cutter box.
+CSG plane splitting reuses a buffer per thread and preallocates its lists.
+Cut targets skip the rebuild when nothing changed. A stable build hash covers the source mesh, materials, each cutter's shape and settings, box transforms and tunnel caps, so opening a scene or reloading scripts doesn't recut everything.
+Lightmap UVs are only generated after 1 second idle, on scene save, or when entering play mode, not on every recut.
+Collider repair runs at most every 0.5s.
+Cutter gizmos keep their mesh and line list and rebuild only when the shape hash changes.
+Bug fixes
+Build fix: using Tsitski.Core was inside #if UNITY_EDITOR in Array, Pillar, Stairs and Trim, which broke player builds.
+Cut results are now deterministic. Cutters are applied in hierarchy order, and the inside owner is only decided by GlobalObjectId when two meshes actually tie.
+Scenes are no longer marked dirty when a rebuild was skipped because the result was already current.
+The cut result's MeshCollider is refreshed after lightmap UVs regenerate.
+Stairs: generated cutters now stick out 0.01 above the top step instead of 0.1.
+Stairs: sloped underside quads are now built as triangle strips with their own smoothing group, so non-planar quads render and shade correctly.
+Outline Trim rebuilds its preview when you switch between Trim and Array or change the stats.
+Package structure
+These were moved from ProBuilder Tools into tsitski Core (new Tsitski.Core and Tsitski.Core.Editor asmdefs) and made public: PathPointHandles, PolygonPointHandles, PointClipboard, PasteOrder, RoundingHandle, SceneRectSelection and PointRounding.
+New in Core: HandleTheme (shared handle colours), TsitskiInspector.DrawProperties, and PathPointHandles.editableCount, which hides the insert, extend and delete controls.
+New StableHash struct, which gives hashes that stay the same across sessions.

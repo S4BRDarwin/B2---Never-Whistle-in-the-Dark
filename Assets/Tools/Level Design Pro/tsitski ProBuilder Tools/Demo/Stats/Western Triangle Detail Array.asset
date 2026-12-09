@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f39004218e31d7f4f8bbdabac2fbf6f8, type: 3}
+  m_Name: Western Triangle Detail Array
+  m_EditorClassIdentifier: Tsitski.ProBuilderTools::Tsitski.ProBuilderTools.ProBuilderArrayStats
+  piece: {fileID: 11400000, guid: a36a6ee8861575842b5de06cad8efbf0, type: 2}
+  storeSource: 0
+  storedPiece:
+    rid: -2
+  pillarHeight: 0.25
+  mergeIntoMesh: 1
+  placement: 0
+  pieceRotation: {x: 0, y: 0, z: 0}
+  spacing: 1
+  offset: 0
+  fitSpacing: 1
+  splitAtCorners: 1
+  divisionLength: 4
+  skipCorners: 1
+  skipDivisions: 1
+  alignToPath: 1
+  roundingSegments: 8
+  storePath: 0
+  path:
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0.0000023553303, z: 1.8860652}
+  - {x: -5.25, y: 0.0000023553303, z: 1.8860652}
+  pathRadii:
+  - 0
+  - 0
+  - 0
+  closed: 0
+  material: {fileID: 0}
+  legacyPillar: {fileID: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
