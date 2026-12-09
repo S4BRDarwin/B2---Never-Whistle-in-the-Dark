@@ -1,0 +1,26 @@
+{
+    "name": "Tsitski.ProBuilderTools.TextMeshPro3Fonts",
+    "rootNamespace": "Tsitski.ProBuilderTools",
+    "references": [
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "TSITSKI_TEXTMESHPRO_3"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.textmeshpro",
+            "expression": "[3.0.0,3.2.0)",
+            "define": "TSITSKI_TEXTMESHPRO_3"
+        }
+    ],
+    "noEngineReferences": false
+}

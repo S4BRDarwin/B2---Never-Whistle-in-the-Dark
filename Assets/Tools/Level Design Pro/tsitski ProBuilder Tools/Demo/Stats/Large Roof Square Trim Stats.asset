@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 430cbf4d1c8c5834ab87906b616a65d2, type: 3}
+  m_Name: Large Roof Square Trim Stats
+  m_EditorClassIdentifier: Tsitski.ProBuilderTools::Tsitski.ProBuilderTools.ProBuilderTrimStats
+  profile:
+  - {x: -0.22632013, y: -0.20815505}
+  - {x: -0.08890779, y: -0.21487044}
+  - {x: -0.08890779, y: -0.27036858}
+  - {x: 0.12328652, y: -0.27036858}
+  - {x: 0.15862323, y: -0.015790261}
+  - {x: 0.22147956, y: 0.034124337}
+  - {x: 0.22147956, y: 0.19917051}
+  - {x: 0.26456815, y: 0.19917099}
+  - {x: 0.264569, y: 0.28432024}
+  - {x: 0.2919416, y: 0.28432024}
+  - {x: 0.29194045, y: 0.42212176}
+  - {x: 0.26456785, y: 0.42212176}
+  - {x: 0.26456785, y: 0.5}
+  - {x: -0.2263204, y: 0.50000036}
+  profileRadii:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  roundingSegments: 8
+  profileMirror: 0
+  storePath: 0
+  path:
+  - {x: 0, y: 0, z: 0}
+  pathRadii:
+  - 0
+  closed: 0
+  smoothingAngle: 30
+  loopCutStep: 1
+  applyCutsToProBuilderMesh: 0
+  roundBevel: 4
+  flattenAngledEnds: 0
+  material: {fileID: 0}

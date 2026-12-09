@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8446f6d13710d6d44a5fde20f3cdaeb4, type: 3}
+  m_Name: Stairs Stats
+  m_EditorClassIdentifier: Tsitski.ProBuilderTools::Tsitski.ProBuilderTools.ProBuilderStairsStats
+  width: 2
+  stepHeight: 0.2
+  solid: 0
+  thickness: 0.2
+  generateCutter: 1
+  cutterHeadroom: 3.8
+  leftTrim: {fileID: 11400000, guid: 2655cdaabf785d24788a2e23f9094dad, type: 2}
+  rightTrim: {fileID: 11400000, guid: 2655cdaabf785d24788a2e23f9094dad, type: 2}
+  bottomTrimForwardOffset: -0.05
+  bottomTrimUpwardOffset: 0.01
+  topTrimForwardOffset: 0.05
+  topTrimUpwardOffset: 0.01
+  smoothCollider: 1
+  topStepMaterial: {fileID: 0}
+  forwardStepMaterial: {fileID: 0}
+  sideMaterial: {fileID: 0}
